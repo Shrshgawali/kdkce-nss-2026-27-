@@ -27,6 +27,17 @@
                   radial-gradient(circle at 15% 85%, rgba(220, 38, 38, 0.18), transparent 40%),
                   linear-gradient(135deg, #091733 0%, #0d2149 52%, #14366e 100%);
     }
+    .nss-brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      object-fit: cover;
+      object-position: center;
+      background: #ffffff;
+      border: 2px solid var(--navy);
+      box-shadow: 0 2px 8px rgba(13, 33, 73, 0.14);
+      flex-shrink: 0;
+    }
     .pill-active {
       background-color: #0d2149 !important;
       color: #ffffff !important;
@@ -37,6 +48,9 @@
     }
     .card-shadow:hover {
       box-shadow: 0 12px 28px -4px rgba(13, 33, 73, 0.12);
+    }
+    body:not(.admin-mode) .admin-only {
+      display: none !important;
     }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
@@ -50,8 +64,14 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#home" class="flex items-center gap-3 shrink-0">
-        <!-- Inline NSS Emblem SVG -->
-        <svg class="w-10 h-10" viewBox="0 0 100 100" aria-label="NSS Logo">
+        <!-- Official NSS Logo with Fallback -->
+        <img
+          id="nss-logo-img"
+          src="./32A4CB1F-A126-4539-93F9-4E483525E003.jpeg"
+          alt="National Service Scheme (NSS) Logo"
+          class="nss-brand-logo"
+        />
+        <svg id="nss-logo-fallback" class="nss-brand-logo hidden p-0.5" viewBox="0 0 100 100" aria-label="NSS Logo">
           <circle cx="50" cy="50" r="47" fill="#0d2149" stroke="#dc2626" stroke-width="3"/>
           <circle cx="50" cy="50" r="32" fill="#dc2626"/>
           <circle cx="50" cy="50" r="10" fill="#ffffff"/>
@@ -79,10 +99,13 @@
         <a href="#dbms" class="hover:text-[#dc2626] transition">DBMS</a>
       </nav>
 
-      <div class="hidden lg:flex items-center gap-2 shrink-0">
-        <span class="px-2.5 py-1 text-[11px] font-bold rounded-full border border-slate-200 text-[#0d2149] bg-slate-50">KDKCE</span>
-        <span class="px-2.5 py-1 text-[11px] font-bold rounded-full border border-red-200 text-[#dc2626] bg-red-50">RTMNU</span>
-        <span class="px-2.5 py-1 text-[11px] font-bold rounded-full border border-blue-200 text-blue-700 bg-blue-50">NAAC A</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden lg:inline-block px-2.5 py-1 text-[11px] font-bold rounded-full border border-slate-200 text-[#0d2149] bg-slate-50">KDKCE</span>
+        <span class="hidden lg:inline-block px-2.5 py-1 text-[11px] font-bold rounded-full border border-red-200 text-[#dc2626] bg-red-50">RTMNU</span>
+        <span class="hidden lg:inline-block px-2.5 py-1 text-[11px] font-bold rounded-full border border-blue-200 text-blue-700 bg-blue-50">NAAC A</span>
+        <button id="role-toggle-btn" onclick="toggleAdminMode()" class="px-2.5 py-1 text-[11px] font-bold rounded-full border border-slate-300 bg-white text-[#0d2149] hover:bg-slate-100 transition">
+          Admin Access
+        </button>
       </div>
     </div>
   </header>
@@ -90,40 +113,69 @@
   <!-- Hero Section -->
   <section id="home" class="hero-bg text-white relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
-      <div class="flex flex-wrap gap-2 mb-6">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> An Autonomous Institute
-        </span>
-        <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20">NBA Accredited – Five Programs</span>
-        <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20">NAAC Grade 'A'</span>
-        <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20">Affiliated to R. T. M. Nagpur University</span>
-      </div>
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
+        <!-- Left: Text & Buttons -->
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> An Autonomous Institute
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20">NBA Accredited – Five Programs</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20">NAAC Grade 'A'</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20">Affiliated to R. T. M. Nagpur University</span>
+          </div>
 
-      <p class="text-sm sm:text-base italic font-medium text-red-200 mb-3">
-        “Service to the society, through the quality technical education”
-      </p>
+          <p class="text-sm sm:text-base italic font-medium text-red-200 mb-3">
+            “Service to the society, through the quality technical education”
+          </p>
 
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl">
-        National Service Scheme (NSS)<br />
-        <span class="text-white">Unit</span><br />
-        Annual Report <span class="text-red-200">2026–2027</span>
-      </h1>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl">
+            National Service Scheme (NSS)<br />
+            <span class="text-white">Unit</span><br />
+            Annual Report <span class="text-red-200">2026–2027</span>
+          </h1>
 
-      <div class="flex flex-wrap items-center gap-3 mt-6">
-        <span class="inline-block bg-[#dc2626] text-white font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-md tracking-wide uppercase">
-          “NOT ME, BUT YOU”
-        </span>
-        <span class="text-slate-300 text-sm">•</span>
-        <span class="text-slate-100 text-sm sm:text-base font-medium">K. D. K. College of Engineering, Nagpur</span>
-      </div>
+          <div class="flex flex-wrap items-center gap-3 mt-6">
+            <span class="inline-block bg-[#dc2626] text-white font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-md tracking-wide uppercase">
+              “NOT ME, BUT YOU”
+            </span>
+            <span class="text-slate-300 text-sm">•</span>
+            <span class="text-slate-100 text-sm sm:text-base font-medium">K. D. K. College of Engineering, Nagpur</span>
+          </div>
 
-      <div class="flex flex-wrap gap-3 mt-8">
-        <a href="#activities" class="inline-flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold px-6 py-3 rounded-lg transition shadow-lg shadow-red-950/30">
-          Explore Activities →
-        </a>
-        <a href="#team" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3 rounded-lg transition">
-          View Core Team
-        </a>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href="#activities" class="inline-flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold px-6 py-3 rounded-lg transition shadow-lg shadow-red-950/30">
+              Explore Activities →
+            </a>
+            <a href="#team" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3 rounded-lg transition">
+              View Core Team
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Exact NSS Logo (circular crop hides baked checkerboard edges) -->
+        <div class="hidden lg:flex items-center justify-center shrink-0">
+          <div class="w-72 h-72 xl:w-80 xl:h-80 rounded-full overflow-hidden shadow-2xl shadow-black/40 ring-4 ring-white/20 bg-white flex items-center justify-center">
+            <img
+              id="hero-nss-logo-img"
+              src="./32A4CB1F-A126-4539-93F9-4E483525E003.jpeg"
+              alt="National Service Scheme (NSS) Logo"
+              class="w-full h-full object-cover scale-[1.03] select-none"
+            />
+            <svg id="hero-nss-logo-fallback" class="hidden w-full h-full p-2" viewBox="0 0 100 100" aria-label="NSS Logo">
+              <circle cx="50" cy="50" r="47" fill="#0d2149" stroke="#dc2626" stroke-width="3"/>
+              <circle cx="50" cy="50" r="32" fill="#dc2626"/>
+              <circle cx="50" cy="50" r="10" fill="#ffffff"/>
+              <g stroke="#ffffff" stroke-width="3.5">
+                <line x1="50" y1="18" x2="50" y2="82"/>
+                <line x1="18" y1="50" x2="82" y2="50"/>
+                <line x1="27" y1="27" x2="73" y2="73"/>
+                <line x1="73" y1="27" x2="27" y2="73"/>
+              </g>
+              <circle cx="50" cy="50" r="5" fill="#0d2149"/>
+            </svg>
+          </div>
+        </div>
       </div>
 
       <!-- Hero KPI Cards -->
@@ -179,9 +231,14 @@
   <!-- Leadership & Core Committee -->
   <section id="team" class="bg-white border-y border-slate-200 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <h2 class="text-3xl font-extrabold text-[#0d2149]">Leadership &amp; Core Committee</h2>
-        <p class="text-sm text-slate-600 mt-2">Dedicated faculty leadership and student office-bearers steering all NSS initiatives across departments.</p>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="text-center sm:text-left max-w-2xl">
+          <h2 class="text-3xl font-extrabold text-[#0d2149]">Leadership &amp; Core Committee</h2>
+          <p class="text-sm text-slate-600 mt-2">Dedicated faculty leadership and student office-bearers steering all NSS initiatives across departments.</p>
+        </div>
+        <button onclick="openTeamModal()" class="admin-only inline-flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition shrink-0">
+          + Add Member
+        </button>
       </div>
 
       <!-- Featured Programme Officer Card -->
@@ -204,9 +261,12 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-[#dc2626]">Session 2026–2027</span>
-        <h2 class="text-3xl font-extrabold text-[#0d2149] mt-1">Flagship Activities (17)</h2>
+        <h2 id="activities-heading" class="text-3xl font-extrabold text-[#0d2149] mt-1">Flagship Activities (17)</h2>
       </div>
       <div class="flex flex-wrap gap-2">
+        <button onclick="openActivityEditorModal()" class="admin-only inline-flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+          + Add Activity
+        </button>
         <input id="act-search" type="text" placeholder="Search activities..." class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2149] w-56" />
         <select id="act-filter" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0d2149]">
           <option value="All">All Campuses</option>
@@ -229,9 +289,14 @@
           </div>
           <p class="text-sm text-slate-600 mt-1">Complete verified list across 7 engineering departments for session 2026–2027.</p>
         </div>
-        <button onclick="exportVolunteersCSV()" class="inline-flex items-center gap-2 bg-[#0d2149] hover:bg-[#14366e] text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition shrink-0">
-          ↓ Export CSV
-        </button>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="openVolunteerModal()" class="admin-only inline-flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+            + Add Volunteer
+          </button>
+          <button onclick="exportVolunteersCSV()" class="inline-flex items-center gap-2 bg-[#0d2149] hover:bg-[#14366e] text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+            ↓ Export CSV
+          </button>
+        </div>
       </div>
 
       <!-- Department Strength Bar Chart -->
@@ -272,6 +337,7 @@
               <th class="px-4 py-3">Category</th>
               <th class="px-4 py-3">Contact</th>
               <th class="px-4 py-3">Email</th>
+              <th class="px-4 py-3 admin-only">Actions</th>
             </tr>
           </thead>
           <tbody id="vol-table-body" class="divide-y divide-slate-100"></tbody>
@@ -297,14 +363,14 @@
         <span class="text-xs font-bold uppercase tracking-widest text-[#dc2626]">IndexedDB Blob Storage</span>
         <h2 class="text-3xl font-extrabold text-[#0d2149] mt-1">Activity Photo Gallery</h2>
       </div>
-      <label class="cursor-pointer inline-flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+      <label class="admin-only cursor-pointer inline-flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
         + Upload Photos
         <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" />
       </label>
     </div>
     <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
     <p id="gallery-empty" class="text-center text-sm text-slate-500 py-10 bg-white border border-dashed border-slate-300 rounded-xl">
-      No photos uploaded yet. Click “+ Upload Photos” to store activity photos locally in IndexedDB.
+      No photos uploaded yet. Admin users can click “+ Upload Photos” to store activity photos locally in IndexedDB.
     </p>
   </section>
 
@@ -319,11 +385,11 @@
         </div>
         <div class="flex flex-wrap gap-3">
           <button onclick="exportDBJSON()" class="px-4 py-2.5 rounded-lg bg-[#0d2149] hover:bg-[#14366e] text-white text-sm font-semibold transition">Export JSON</button>
-          <label class="cursor-pointer px-4 py-2.5 rounded-lg border border-[#0d2149] text-[#0d2149] hover:bg-slate-50 text-sm font-semibold transition">
+          <label class="admin-only cursor-pointer px-4 py-2.5 rounded-lg border border-[#0d2149] text-[#0d2149] hover:bg-slate-50 text-sm font-semibold transition">
             Import JSON
             <input type="file" accept=".json" onchange="importDBJSON(event)" class="hidden" />
           </label>
-          <button onclick="resetDatabase()" class="px-4 py-2.5 rounded-lg border border-red-300 text-[#dc2626] hover:bg-red-50 text-sm font-semibold transition">Reset Defaults</button>
+          <button onclick="resetDatabase()" class="admin-only px-4 py-2.5 rounded-lg border border-red-300 text-[#dc2626] hover:bg-red-50 text-sm font-semibold transition">Reset Defaults</button>
         </div>
       </div>
     </div>
@@ -338,8 +404,9 @@
 
   <!-- Activity Detail Modal -->
   <div id="activity-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeActivityModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      <div id="modal-photo-grid" class="hidden grid-cols-2 gap-2 mb-4"></div>
       <span id="modal-badge" class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-[#dc2626] mb-2"></span>
       <h3 id="modal-title" class="text-2xl font-extrabold text-[#0d2149]"></h3>
       <p id="modal-meta" class="text-sm text-slate-500 mt-1 mb-4"></p>
@@ -351,7 +418,187 @@
     </div>
   </div>
 
+  <!-- Activity Add/Edit Modal -->
+  <div id="activity-editor-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeActivityEditorModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      <h3 id="act-editor-title" class="text-xl font-extrabold text-[#0d2149] mb-4">Add Flagship Activity</h3>
+      <form onsubmit="saveActivity(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="act-original-id" />
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Activity #</label>
+            <input id="act-id" type="number" required class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div class="col-span-2">
+            <label class="block font-semibold text-slate-700 mb-1">Title</label>
+            <input id="act-title" required class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="e.g. Blood Donation Camp" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Date</label>
+            <input id="act-date" required class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="10 Jan 2027" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Campus</label>
+            <select id="act-campus" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+              <option value="In Campus">In Campus</option>
+              <option value="Out Campus">Out Campus</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Venue</label>
+            <input id="act-venue" required class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="KDKCE Campus" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Description</label>
+          <textarea id="act-desc" rows="3" required class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="Summary of the activity..."></textarea>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block font-semibold text-slate-700">Activity Photos</label>
+            <button type="button" id="act-clear-photos-btn" onclick="clearActivityPhotos()" class="hidden text-xs font-semibold text-[#dc2626] hover:underline">
+              Clear All
+            </button>
+          </div>
+          <input id="act-photo-input" type="file" accept="image/*" multiple class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0d2149] hover:file:bg-slate-200" />
+          <div id="act-photo-preview-grid" class="grid grid-cols-3 gap-2 mt-2"></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeActivityEditorModal()" class="px-4 py-2 rounded-lg border border-slate-300 font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-[#0d2149] text-white font-semibold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Core Team Add/Edit Modal -->
+  <div id="team-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeTeamModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      <h3 id="team-modal-title" class="text-xl font-extrabold text-[#0d2149] mb-4">Add Core Team Member</h3>
+      <form onsubmit="saveTeamMember(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="team-edit-index" />
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Role</label>
+          <input id="team-role" required class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="e.g. Joint Secretary" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Full Name</label>
+          <input id="team-name" required class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="e.g. Mr. Rohan Deshmukh" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Initials</label>
+            <input id="team-initials" maxlength="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 uppercase" placeholder="RD" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Year / Dept</label>
+            <input id="team-meta" required class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="3rd Yr CSE" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeTeamModal()" class="px-4 py-2 rounded-lg border border-slate-300 font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-[#0d2149] text-white font-semibold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Volunteer Add/Edit Modal -->
+  <div id="vol-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+      <button onclick="closeVolunteerModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      <h3 id="vol-modal-title" class="text-xl font-extrabold text-[#0d2149] mb-4">Add Volunteer</h3>
+      <form onsubmit="saveVolunteer(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="vol-original-sr" />
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Sr No</label>
+            <input id="vol-sr" type="number" required class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div class="col-span-2">
+            <label class="block font-semibold text-slate-700 mb-1">Full Name</label>
+            <input id="vol-name" required class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Year</label>
+            <select id="vol-year" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+              <option value="2nd">2nd</option>
+              <option value="3rd">3rd</option>
+              <option value="4th">4th</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Department</label>
+            <select id="vol-dept-input" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+              <option value="AI&amp;DS">AI&amp;DS</option>
+              <option value="Civil">Civil</option>
+              <option value="CSE">CSE</option>
+              <option value="Electrical">Electrical</option>
+              <option value="ETC">ETC</option>
+              <option value="IT">IT</option>
+              <option value="Mechanical">Mechanical</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Category</label>
+            <input id="vol-category" required class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="OBC" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Contact</label>
+            <input id="vol-phone" required class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Email</label>
+            <input id="vol-email" type="email" required class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeVolunteerModal()" class="px-4 py-2 rounded-lg border border-slate-300 font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-[#0d2149] text-white font-semibold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
+    (function initLogoResolver() {
+      const candidates = [
+        './32A4CB1F-A126-4539-93F9-4E483525E003.jpeg',
+        './nss.webp',
+        './NSS.html/nss.webp',
+        '../nss.webp',
+        './assets/nss.webp',
+        '../assets/nss.webp'
+      ];
+
+      function bindLogo(imgId, fallbackId) {
+        const img = document.getElementById(imgId);
+        const fallback = document.getElementById(fallbackId);
+        if (!img || !fallback) return;
+        let idx = 0;
+        img.onerror = () => {
+          idx += 1;
+          if (idx < candidates.length) {
+            img.src = candidates[idx];
+          } else {
+            img.classList.add('hidden');
+            fallback.classList.remove('hidden');
+          }
+        };
+      }
+
+      bindLogo('nss-logo-img', 'nss-logo-fallback');
+      bindLogo('hero-nss-logo-img', 'hero-nss-logo-fallback');
+    })();
+
     const CORE_TEAM = [
       { initials: 'AD', role: 'President', name: 'Mr. Aditya Diware', meta: 'Final Yr CSE' },
       { initials: 'PG', role: 'Vice President', name: 'Ms. Palak Gujarkar', meta: 'Final Yr AI&DS' },
@@ -369,23 +616,23 @@
     ];
 
     const DEFAULT_ACTIVITIES = [
-      { id: 1, title: 'Plastic Awareness', date: '25 Sep 2026', venue: 'Nandanvan, Nagpur', campus: 'Out Campus', desc: 'Volunteers promoted the reduction of single-use plastic and the use of eco-friendly alternatives such as cloth bags and steel bottles.' },
-      { id: 2, title: 'Eco Ganesh Visarjan', date: '25 Sep 2026', venue: 'NIT Garden, Nagpur', campus: 'Out Campus', desc: 'Supported eco-friendly idol immersion using natural clay idols to keep water bodies clean and encourage green celebrations.' },
-      { id: 3, title: 'Swachh Bharat Abhiyan', date: '02 Oct 2026', venue: 'Near KDKCE', campus: 'Out Campus', desc: 'Cleanliness drive conducted on Gandhi Jayanti spreading the message of a clean, hygienic, and litter-free environment.' },
-      { id: 4, title: 'Swachhata Pledge', date: '02 Oct 2026', venue: 'KDKCE Campus', campus: 'In Campus', desc: 'Students and volunteers took a collective pledge to uphold cleanliness, discipline, and dedicated service to the nation.' },
-      { id: 5, title: 'Cleanliness Awareness Rally', date: '02 Oct 2026', venue: 'Nandanvan Area', campus: 'Out Campus', desc: 'An awareness rally with banners and slogans inspiring the public to adopt clean and healthy habits.' },
-      { id: 6, title: 'Mission Nirmal Vayu', date: '08 Oct 2026', venue: 'Jagnade Chowk, Nandanvan', campus: 'Out Campus', desc: 'No-pollution clean air awareness drive encouraging citizens to use public transport and reduce emissions.' },
-      { id: 7, title: 'Traffic Awareness', date: '09 Oct 2026', venue: 'Gurudev Nagar, Nagpur', campus: 'Out Campus', desc: 'Volunteers promoted road safety, helmet usage, zebra crossing discipline, and pedestrian safety under "Drive Safe, Reach Safe".' },
-      { id: 8, title: 'Child Labour Awareness', date: '10 Oct 2026', venue: 'Tiranga Square, Nagpur', campus: 'Out Campus', desc: 'Outreach activity under "Give Children the Pencil, Take Away the Tool" highlighting education rights for every child.' },
-      { id: 9, title: 'Udaan: Nasha Mukti Quiz', date: '11 Oct 2026', venue: 'KDKCE Classroom', campus: 'In Campus', desc: 'Interactive quiz educating students about the physical, mental, and social dangers of drug and substance abuse.' },
-      { id: 10, title: 'Udaan: Yog Se Nasha Mukti', date: '12 Oct 2026', venue: 'Seminar Hall, KDKCE', campus: 'In Campus', desc: 'Yoga session promoting physical fitness, mental well-being, self-discipline, and an addiction-free lifestyle.' },
-      { id: 11, title: 'Udaan: Street Act (Nukkad Natak)', date: '13 Oct 2026', venue: 'Tiranga Square, Nagpur', campus: 'Out Campus', desc: 'Powerful street play conveying an anti-drug message to youth and local citizens.' },
-      { id: 12, title: 'Intercollegiate Reel Making', date: '14 Oct 2026', venue: 'Online / KDKCE', campus: 'Out Campus', desc: 'Short creative video competition on Nasha Mukt Yuva for Viksit Bharat to reach youth via social media.' },
-      { id: 13, title: 'Installation Ceremony', date: '15 Oct 2026', venue: 'CSE Seminar Hall', campus: 'In Campus', desc: 'Formal induction of the NSS Unit (2026–27) welcoming newly enrolled volunteers and office-bearers.' },
-      { id: 14, title: 'Nasha Mukt Bharat Pledge', date: '29 Oct 2026', venue: 'Ground, KDKCE', campus: 'In Campus', desc: 'Students and volunteers pledged to stay away from drugs and support a drug-free society.' },
-      { id: 15, title: 'Doctor Talk: Mental Stress', date: '29 Oct 2026', venue: 'KDKCE Auditorium', campus: 'In Campus', desc: 'Expert session guiding students on understanding stress, emotional well-being, and coping strategies.' },
-      { id: 16, title: 'Doctor Talk: Physical Fitness', date: '02 Nov 2026', venue: 'KDKCE Auditorium', campus: 'In Campus', desc: 'Medical expert shared practical guidance on daily exercise, balanced nutrition, and preventing lifestyle diseases.' },
-      { id: 17, title: 'The Green Initiative', date: '17 Nov 2026', venue: 'Darshan Colony Garden', campus: 'Out Campus', desc: 'Community tree plantation and greenery drive to care for and protect local green spaces for future generations.' }
+      { id: 1, title: 'Plastic Awareness', date: '25 Sep 2026', venue: 'Nandanvan, Nagpur', campus: 'Out Campus', photos: [], photo: '', desc: 'Volunteers promoted the reduction of single-use plastic and the use of eco-friendly alternatives such as cloth bags and steel bottles.' },
+      { id: 2, title: 'Eco Ganesh Visarjan', date: '25 Sep 2026', venue: 'NIT Garden, Nagpur', campus: 'Out Campus', photos: [], photo: '', desc: 'Supported eco-friendly idol immersion using natural clay idols to keep water bodies clean and encourage green celebrations.' },
+      { id: 3, title: 'Swachh Bharat Abhiyan', date: '02 Oct 2026', venue: 'Near KDKCE', campus: 'Out Campus', photos: [], photo: '', desc: 'Cleanliness drive conducted on Gandhi Jayanti spreading the message of a clean, hygienic, and litter-free environment.' },
+      { id: 4, title: 'Swachhata Pledge', date: '02 Oct 2026', venue: 'KDKCE Campus', campus: 'In Campus', photos: [], photo: '', desc: 'Students and volunteers took a collective pledge to uphold cleanliness, discipline, and dedicated service to the nation.' },
+      { id: 5, title: 'Cleanliness Awareness Rally', date: '02 Oct 2026', venue: 'Nandanvan Area', campus: 'Out Campus', photos: [], photo: '', desc: 'An awareness rally with banners and slogans inspiring the public to adopt clean and healthy habits.' },
+      { id: 6, title: 'Mission Nirmal Vayu', date: '08 Oct 2026', venue: 'Jagnade Chowk, Nandanvan', campus: 'Out Campus', photos: [], photo: '', desc: 'No-pollution clean air awareness drive encouraging citizens to use public transport and reduce emissions.' },
+      { id: 7, title: 'Traffic Awareness', date: '09 Oct 2026', venue: 'Gurudev Nagar, Nagpur', campus: 'Out Campus', photos: [], photo: '', desc: 'Volunteers promoted road safety, helmet usage, zebra crossing discipline, and pedestrian safety under "Drive Safe, Reach Safe".' },
+      { id: 8, title: 'Child Labour Awareness', date: '10 Oct 2026', venue: 'Tiranga Square, Nagpur', campus: 'Out Campus', photos: [], photo: '', desc: 'Outreach activity under "Give Children the Pencil, Take Away the Tool" highlighting education rights for every child.' },
+      { id: 9, title: 'Udaan: Nasha Mukti Quiz', date: '11 Oct 2026', venue: 'KDKCE Classroom', campus: 'In Campus', photos: [], photo: '', desc: 'Interactive quiz educating students about the physical, mental, and social dangers of drug and substance abuse.' },
+      { id: 10, title: 'Udaan: Yog Se Nasha Mukti', date: '12 Oct 2026', venue: 'Seminar Hall, KDKCE', campus: 'In Campus', photos: [], photo: '', desc: 'Yoga session promoting physical fitness, mental well-being, self-discipline, and an addiction-free lifestyle.' },
+      { id: 11, title: 'Udaan: Street Act (Nukkad Natak)', date: '13 Oct 2026', venue: 'Tiranga Square, Nagpur', campus: 'Out Campus', photos: [], photo: '', desc: 'Powerful street play conveying an anti-drug message to youth and local citizens.' },
+      { id: 12, title: 'Intercollegiate Reel Making', date: '14 Oct 2026', venue: 'Online / KDKCE', campus: 'Out Campus', photos: [], photo: '', desc: 'Short creative video competition on Nasha Mukt Yuva for Viksit Bharat to reach youth via social media.' },
+      { id: 13, title: 'Installation Ceremony', date: '15 Oct 2026', venue: 'CSE Seminar Hall', campus: 'In Campus', photos: [], photo: '', desc: 'Formal induction of the NSS Unit (2026–27) welcoming newly enrolled volunteers and office-bearers.' },
+      { id: 14, title: 'Nasha Mukt Bharat Pledge', date: '29 Oct 2026', venue: 'Ground, KDKCE', campus: 'In Campus', photos: [], photo: '', desc: 'Students and volunteers pledged to stay away from drugs and support a drug-free society.' },
+      { id: 15, title: 'Doctor Talk: Mental Stress', date: '29 Oct 2026', venue: 'KDKCE Auditorium', campus: 'In Campus', photos: [], photo: '', desc: 'Expert session guiding students on understanding stress, emotional well-being, and coping strategies.' },
+      { id: 16, title: 'Doctor Talk: Physical Fitness', date: '02 Nov 2026', venue: 'KDKCE Auditorium', campus: 'In Campus', photos: [], photo: '', desc: 'Medical expert shared practical guidance on daily exercise, balanced nutrition, and preventing lifestyle diseases.' },
+      { id: 17, title: 'The Green Initiative', date: '17 Nov 2026', venue: 'Darshan Colony Garden', campus: 'Out Campus', photos: [], photo: '', desc: 'Community tree plantation and greenery drive to care for and protect local green spaces for future generations.' }
     ];
 
     const DEFAULT_VOLUNTEERS = [
@@ -626,7 +873,7 @@
       [235,"Ashwin Gajbe","4th","Mechanical","SC","9022622181","ashwingajabe.me23f@kdkce.edu.in"],
       [236,"Dhanshree Mate","4th","Mechanical","OBC","7821947989","dhanshreemmate.me23f@kdkce.edu.in"],
       [237,"Divya Pustode","4th","Mechanical","OBC","9011497844","divyapushtode7083@gamil.com"],
-      [238,"Harshal Buddhe","4th","Mechanical","OBC","7798427851","harshalbuddhe0@gamil.com"],
+      [238,"Harshal Buddhe","4th","Mechanical","OBC","7798427851","harshalbuddhe0@gmail.com"],
       [239,"Purva Bhoyar","4th","Mechanical","OBC","9322422097","puvabhoyar2019@gamil.com"],
       [240,"Shraddhey Bhusari","4th","Mechanical","OBC","9764510326","shraddhsvandana@gmail.com"],
       [241,"Tanuja Bhoyar","4th","Mechanical","OBC","9021522955","tanujahbhoyar.me23f@kdkce.edu.in"],
@@ -635,13 +882,97 @@
 
     const DEPTS = ['AI&DS', 'Civil', 'CSE', 'Electrical', 'ETC', 'IT', 'Mechanical'];
     const DB_NAME = 'KDKCE_NSS_2026_FINAL_DB';
+    const TEAM_STORAGE_KEY = 'KDKCE_NSS_2026_CORE_TEAM';
+    const ROLE_STORAGE_KEY = 'KDKCE_NSS_2026_ADMIN_MODE';
+    const ADMIN_PASSCODE = 'NSS2026';
+
     let db = null;
+    let isAdmin = false;
+    let coreTeam = [...CORE_TEAM];
     let volunteers = [...DEFAULT_VOLUNTEERS];
     let activities = [...DEFAULT_ACTIVITIES];
+    let draftActivityPhotos = [];
     let currentPage = 1;
-    const perPage = 25;
+    const perPage = 12;
     let showAll = false;
     let activeDept = 'All';
+
+    function normalizeActivityPhotos(activity) {
+      if (activity && Array.isArray(activity.photos)) return activity.photos.filter(Boolean);
+      return activity && activity.photo ? [activity.photo] : [];
+    }
+
+    function loadRoleState() {
+      try { isAdmin = sessionStorage.getItem(ROLE_STORAGE_KEY) === '1'; } catch {}
+    }
+
+    function applyRoleUI() {
+      document.body.classList.toggle('admin-mode', isAdmin);
+      const btn = document.getElementById('role-toggle-btn');
+      if (btn) {
+        btn.textContent = isAdmin ? 'Admin Access (Exit)' : 'Admin Access';
+        btn.className = isAdmin
+          ? 'px-2.5 py-1 text-[11px] font-bold rounded-full border border-red-300 bg-red-50 text-[#dc2626] hover:bg-red-100 transition'
+          : 'px-2.5 py-1 text-[11px] font-bold rounded-full border border-slate-300 bg-white text-[#0d2149] hover:bg-slate-100 transition';
+      }
+    }
+
+    function toggleAdminMode() {
+      if (isAdmin) {
+        isAdmin = false;
+        try { sessionStorage.removeItem(ROLE_STORAGE_KEY); } catch {}
+        applyRoleUI();
+        return;
+      }
+      if (ADMIN_PASSCODE) {
+        const entered = prompt('Enter NSS Admin Passcode:');
+        if (entered !== ADMIN_PASSCODE) {
+          alert('Incorrect passcode. Staying in read-only view.');
+          return;
+        }
+      }
+      isAdmin = true;
+      try { sessionStorage.setItem(ROLE_STORAGE_KEY, '1'); } catch {}
+      applyRoleUI();
+    }
+
+    function requireAdmin() {
+      if (!isAdmin) {
+        alert('Admin access required to modify records.');
+        return false;
+      }
+      return true;
+    }
+
+    function loadSavedTeam() {
+      try {
+        const raw = localStorage.getItem(TEAM_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) coreTeam = parsed;
+        }
+      } catch {}
+    }
+
+    function persistTeam() {
+      try { localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(coreTeam)); } catch {}
+    }
+
+    function syncVolunteersToDB() {
+      if (!db) return;
+      const tx = db.transaction('volunteers', 'readwrite');
+      const store = tx.objectStore('volunteers');
+      store.clear();
+      volunteers.forEach(v => store.put(v));
+    }
+
+    function syncActivitiesToDB() {
+      if (!db) return;
+      const tx = db.transaction('activities', 'readwrite');
+      const store = tx.objectStore('activities');
+      store.clear();
+      activities.forEach(a => store.put(a));
+    }
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -659,6 +990,8 @@
     }
 
     async function loadOrSeedDB() {
+      loadRoleState();
+      loadSavedTeam();
       try {
         await openDB();
         const tx = db.transaction(['volunteers', 'activities'], 'readonly');
@@ -672,7 +1005,9 @@
           DEFAULT_VOLUNTEERS.forEach(v => wtx.objectStore('volunteers').put(v));
         }
         if (aReq.result.length) {
-          activities = aReq.result.sort((a, b) => a.id - b.id);
+          activities = aReq.result
+            .map(a => ({ ...a, photos: normalizeActivityPhotos(a), photo: normalizeActivityPhotos(a)[0] || '' }))
+            .sort((a, b) => a.id - b.id);
         } else {
           const wtx = db.transaction('activities', 'readwrite');
           DEFAULT_ACTIVITIES.forEach(a => wtx.objectStore('activities').put(a));
@@ -682,20 +1017,171 @@
         console.warn('Running in memory mode (IndexedDB unavailable):', err);
       }
       renderAll();
+      applyRoleUI();
     }
 
     function renderTeam() {
-      document.getElementById('core-team-grid').innerHTML = CORE_TEAM.map(m => `
-        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center gap-4 card-shadow transition">
-          <div class="w-11 h-11 rounded-lg bg-blue-50 text-[#0d2149] font-extrabold text-sm flex items-center justify-center shrink-0">${m.initials}</div>
-          <div class="min-w-0">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-[#dc2626]">${m.role}</div>
-            <div class="font-bold text-[#0d2149] text-sm truncate">${m.name}</div>
-            <div class="text-xs text-slate-500">${m.meta}</div>
+      document.getElementById('core-team-grid').innerHTML = coreTeam.map((m, idx) => `
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3 card-shadow transition">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-11 h-11 rounded-lg bg-blue-50 text-[#0d2149] font-extrabold text-sm flex items-center justify-center shrink-0">${m.initials}</div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#dc2626]">${m.role}</div>
+              <div class="font-bold text-[#0d2149] text-sm truncate">${m.name}</div>
+              <div class="text-xs text-slate-500">${m.meta}</div>
+            </div>
+          </div>
+          <div class="admin-only flex flex-col gap-1 shrink-0 text-xs font-semibold">
+            <button onclick="openTeamModal(${idx})" class="text-[#0d2149] hover:underline">Edit</button>
+            <button onclick="deleteTeamMember(${idx})" class="text-[#dc2626] hover:underline">Delete</button>
           </div>
         </div>
       `).join('');
     }
+
+    function openTeamModal(index = null) {
+      if (!requireAdmin()) return;
+      const isEdit = index !== null;
+      const m = isEdit ? coreTeam[index] : null;
+      document.getElementById('team-modal-title').textContent = isEdit ? 'Edit Core Team Member' : 'Add Core Team Member';
+      document.getElementById('team-edit-index').value = isEdit ? String(index) : '';
+      document.getElementById('team-role').value = m ? m.role : '';
+      document.getElementById('team-name').value = m ? m.name : '';
+      document.getElementById('team-initials').value = m ? m.initials : '';
+      document.getElementById('team-meta').value = m ? m.meta : '';
+      document.getElementById('team-modal').classList.remove('hidden');
+    }
+
+    function closeTeamModal() {
+      document.getElementById('team-modal').classList.add('hidden');
+    }
+
+    function saveTeamMember(e) {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      const idxRaw = document.getElementById('team-edit-index').value;
+      const name = document.getElementById('team-name').value.trim();
+      const initialsInput = document.getElementById('team-initials').value.trim().toUpperCase();
+      const initials = initialsInput || name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'NS';
+      const entry = {
+        initials,
+        role: document.getElementById('team-role').value.trim(),
+        name,
+        meta: document.getElementById('team-meta').value.trim()
+      };
+      if (idxRaw !== '') {
+        coreTeam[Number(idxRaw)] = entry;
+      } else {
+        coreTeam.push(entry);
+      }
+      persistTeam();
+      renderTeam();
+      closeTeamModal();
+    }
+
+    function deleteTeamMember(index) {
+      if (!requireAdmin()) return;
+      if (!confirm(`Remove ${coreTeam[index].name} from the core team?`)) return;
+      coreTeam.splice(index, 1);
+      persistTeam();
+      renderTeam();
+    }
+
+    function openVolunteerModal(sr = null) {
+      if (!requireAdmin()) return;
+      const v = sr !== null ? volunteers.find(x => x.sr === sr) : null;
+      const nextSr = volunteers.length ? Math.max(...volunteers.map(x => Number(x.sr) || 0)) + 1 : 1;
+      document.getElementById('vol-modal-title').textContent = v ? `Edit Volunteer #${v.sr}` : 'Add Volunteer';
+      document.getElementById('vol-original-sr').value = v ? String(v.sr) : '';
+      document.getElementById('vol-sr').value = v ? v.sr : nextSr;
+      document.getElementById('vol-name').value = v ? v.name : '';
+      document.getElementById('vol-year').value = v ? v.year : '2nd';
+      document.getElementById('vol-dept-input').value = v ? v.dept : 'CSE';
+      document.getElementById('vol-category').value = v ? v.category : 'OBC';
+      document.getElementById('vol-phone').value = v ? v.phone : '';
+      document.getElementById('vol-email').value = v ? v.email : '';
+      document.getElementById('vol-modal').classList.remove('hidden');
+    }
+
+    function closeVolunteerModal() {
+      document.getElementById('vol-modal').classList.add('hidden');
+    }
+
+    function saveVolunteer(e) {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      const origSr = document.getElementById('vol-original-sr').value;
+      const record = {
+        sr: Number(document.getElementById('vol-sr').value),
+        name: document.getElementById('vol-name').value.trim(),
+        year: document.getElementById('vol-year').value,
+        dept: document.getElementById('vol-dept-input').value,
+        category: document.getElementById('vol-category').value.trim(),
+        phone: document.getElementById('vol-phone').value.trim(),
+        email: document.getElementById('vol-email').value.trim()
+      };
+      if (origSr !== '') {
+        const idx = volunteers.findIndex(x => x.sr === Number(origSr));
+        if (idx !== -1) volunteers[idx] = record;
+      } else {
+        volunteers.push(record);
+      }
+      volunteers.sort((a, b) => a.sr - b.sr);
+      syncVolunteersToDB();
+      renderAll();
+      closeVolunteerModal();
+    }
+
+    function deleteVolunteer(sr) {
+      if (!requireAdmin()) return;
+      const v = volunteers.find(x => x.sr === sr);
+      if (!v || !confirm(`Delete ${v.name} (#${sr}) from the roster?`)) return;
+      volunteers = volunteers.filter(x => x.sr !== sr);
+      syncVolunteersToDB();
+      renderAll();
+    }
+
+    function renderActivityPhotoDrafts() {
+      const grid = document.getElementById('act-photo-preview-grid');
+      const clearBtn = document.getElementById('act-clear-photos-btn');
+      clearBtn.classList.toggle('hidden', draftActivityPhotos.length === 0);
+
+      grid.innerHTML = draftActivityPhotos.map((src, idx) => `
+        <div class="relative rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+          <img src="${src}" alt="Preview ${idx + 1}" class="w-full h-24 object-cover" />
+          <button type="button" onclick="removeDraftActivityPhoto(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-slate-900/75 text-white text-xs font-bold">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeDraftActivityPhoto(index) {
+      draftActivityPhotos.splice(index, 1);
+      renderActivityPhotoDrafts();
+    }
+
+    function clearActivityPhotos() {
+      draftActivityPhotos = [];
+      document.getElementById('act-photo-input').value = '';
+      renderActivityPhotoDrafts();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('act-photo-input').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const loaded = await Promise.all(files.map(readFileAsDataURL));
+      draftActivityPhotos.push(...loaded.filter(Boolean));
+      renderActivityPhotoDrafts();
+      e.target.value = '';
+    });
 
     function renderActivities() {
       const q = (document.getElementById('act-search').value || '').toLowerCase();
@@ -704,27 +1190,113 @@
         (f === 'All' || a.campus === f) &&
         (a.title.toLowerCase().includes(q) || a.venue.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q))
       );
-      document.getElementById('activities-grid').innerHTML = filtered.map(a => `
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between card-shadow transition">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${a.campus === 'In Campus' ? 'bg-blue-50 text-[#0d2149]' : 'bg-red-50 text-[#dc2626]'}">${a.campus}</span>
-              <span class="text-xs font-medium text-slate-500">${a.date}</span>
+      document.getElementById('activities-grid').innerHTML = filtered.map(a => {
+        const photos = normalizeActivityPhotos(a);
+        const extraCount = photos.length - 1;
+        return `
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between card-shadow transition">
+          ${photos.length ? `
+            <div class="relative">
+              <img src="${photos[0]}" alt="${a.title}" class="w-full h-40 object-cover border-b border-slate-100" />
+              ${extraCount > 0 ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-slate-900/80 text-white text-[11px] font-bold">+${extraCount} more</span>` : ''}
             </div>
-            <h3 class="font-bold text-[#0d2149] text-base mb-1.5">${a.id}. ${a.title}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">${a.desc}</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-[11px] font-medium text-slate-500 truncate">📍 ${a.venue}</span>
-            <button onclick="openActivityModal(${a.id})" class="text-xs font-bold text-[#dc2626] hover:underline shrink-0">Details →</button>
+          ` : ''}
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${a.campus === 'In Campus' ? 'bg-blue-50 text-[#0d2149]' : 'bg-red-50 text-[#dc2626]'}">${a.campus}</span>
+                <span class="text-xs font-medium text-slate-500">${a.date}</span>
+              </div>
+              <h3 class="font-bold text-[#0d2149] text-base mb-1.5">${a.id}. ${a.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${a.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-medium text-slate-500 truncate">📍 ${a.venue}</span>
+              <div class="flex items-center gap-2 shrink-0 text-xs font-bold">
+                <button onclick="openActivityEditorModal(${a.id})" class="admin-only text-[#0d2149] hover:underline">Edit</button>
+                <button onclick="deleteActivity(${a.id})" class="admin-only text-[#dc2626] hover:underline">Delete</button>
+                <button onclick="openActivityModal(${a.id})" class="text-[#dc2626] hover:underline">Details →</button>
+              </div>
+            </div>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    function openActivityEditorModal(id = null) {
+      if (!requireAdmin()) return;
+      const a = id !== null ? activities.find(x => x.id === id) : null;
+      const nextId = activities.length ? Math.max(...activities.map(x => Number(x.id) || 0)) + 1 : 1;
+      document.getElementById('act-editor-title').textContent = a ? `Edit Activity #${a.id}` : 'Add Flagship Activity';
+      document.getElementById('act-original-id').value = a ? String(a.id) : '';
+      document.getElementById('act-id').value = a ? a.id : nextId;
+      document.getElementById('act-title').value = a ? a.title : '';
+      document.getElementById('act-date').value = a ? a.date : '';
+      document.getElementById('act-campus').value = a ? a.campus : 'In Campus';
+      document.getElementById('act-venue').value = a ? a.venue : '';
+      document.getElementById('act-desc').value = a ? a.desc : '';
+      document.getElementById('act-photo-input').value = '';
+      draftActivityPhotos = a ? [...normalizeActivityPhotos(a)] : [];
+      renderActivityPhotoDrafts();
+      document.getElementById('activity-editor-modal').classList.remove('hidden');
+    }
+
+    function closeActivityEditorModal() {
+      document.getElementById('activity-editor-modal').classList.add('hidden');
+    }
+
+    function saveActivity(e) {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      const origId = document.getElementById('act-original-id').value;
+      const photos = [...draftActivityPhotos];
+      const record = {
+        id: Number(document.getElementById('act-id').value),
+        title: document.getElementById('act-title').value.trim(),
+        date: document.getElementById('act-date').value.trim(),
+        campus: document.getElementById('act-campus').value,
+        venue: document.getElementById('act-venue').value.trim(),
+        desc: document.getElementById('act-desc').value.trim(),
+        photos,
+        photo: photos[0] || ''
+      };
+      if (origId !== '') {
+        const idx = activities.findIndex(x => x.id === Number(origId));
+        if (idx !== -1) activities[idx] = record;
+      } else {
+        activities.push(record);
+      }
+      activities.sort((a, b) => a.id - b.id);
+      syncActivitiesToDB();
+      renderAll();
+      closeActivityEditorModal();
+    }
+
+    function deleteActivity(id) {
+      if (!requireAdmin()) return;
+      const a = activities.find(x => x.id === id);
+      if (!a || !confirm(`Delete activity #${id} ("${a.title}")?`)) return;
+      activities = activities.filter(x => x.id !== id);
+      syncActivitiesToDB();
+      renderAll();
     }
 
     function openActivityModal(id) {
       const a = activities.find(x => x.id === id);
       if (!a) return;
+      const photos = normalizeActivityPhotos(a);
+      const gridEl = document.getElementById('modal-photo-grid');
+      if (photos.length) {
+        gridEl.className = `grid ${photos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2 mb-4`;
+        gridEl.innerHTML = photos.map((src, i) => `
+          <img src="${src}" alt="${a.title} photo ${i + 1}" class="w-full ${photos.length === 1 ? 'h-56' : 'h-40'} object-cover rounded-xl border border-slate-200" />
+        `).join('');
+        gridEl.classList.remove('hidden');
+      } else {
+        gridEl.innerHTML = '';
+        gridEl.classList.add('hidden');
+      }
       document.getElementById('modal-badge').textContent = `${a.campus} • Activity #${a.id}`;
       document.getElementById('modal-title').textContent = a.title;
       document.getElementById('modal-meta').textContent = `📅 ${a.date}   |   📍 ${a.venue}`;
@@ -737,6 +1309,7 @@
       const sel = document.getElementById('vol-dept-select');
       sel.innerHTML = `<option value="All">All Departments (${volunteers.length})</option>` +
         DEPTS.map(d => `<option value="${d}">${d} (${volunteers.filter(v => v.dept === d).length})</option>`).join('');
+      sel.value = activeDept;
 
       document.getElementById('dept-pills').innerHTML = ['All', ...DEPTS].map(d => `
         <button onclick="selectDept('${d}')" data-dept="${d}" class="dept-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-[#0d2149] transition ${activeDept === d ? 'pill-active' : ''}">
@@ -793,8 +1366,12 @@
           <td class="px-4 py-2.5 text-xs text-slate-600">${v.category}</td>
           <td class="px-4 py-2.5 text-xs text-slate-600 whitespace-nowrap">${v.phone}</td>
           <td class="px-4 py-2.5 text-xs text-blue-700">${v.email}</td>
+          <td class="px-4 py-2.5 text-xs whitespace-nowrap space-x-2 admin-only">
+            <button onclick="openVolunteerModal(${v.sr})" class="text-[#0d2149] font-semibold hover:underline">Edit</button>
+            <button onclick="deleteVolunteer(${v.sr})" class="text-[#dc2626] font-semibold hover:underline">Delete</button>
+          </td>
         </tr>
-      `).join('') || `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-500">No matching volunteers found.</td></tr>`;
+      `).join('') || `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">No matching volunteers found.</td></tr>`;
 
       document.getElementById('pagination-info').textContent = total === 0
         ? 'Showing 0 of 0'
@@ -814,19 +1391,115 @@
       a.click();
     }
 
-   
+    document.getElementById('photo-upload-input').addEventListener('change', (e) => {
+      if (!requireAdmin()) { e.target.value = ''; return; }
+      if (!db) return alert('IndexedDB unavailable. Open with VS Code Live Server.');
+      const files = Array.from(e.target.files);
+      const tx = db.transaction('photos', 'readwrite');
+      files.forEach(file => tx.objectStore('photos').add({ name: file.name, blob: file, createdAt: Date.now() }));
+      tx.oncomplete = renderGallery;
+      e.target.value = '';
+    });
+
+    function renderGallery() {
+      if (!db) return;
+      const req = db.transaction('photos', 'readonly').objectStore('photos').getAll();
+      req.onsuccess = () => {
+        const items = req.result || [];
+        document.getElementById('gallery-empty').classList.toggle('hidden', items.length > 0);
+        document.getElementById('gallery-grid').innerHTML = items.map(p => {
+          const url = URL.createObjectURL(p.blob);
+          return `
+            <div class="relative group rounded-xl overflow-hidden border border-slate-200 bg-white card-shadow">
+              <img src="${url}" alt="${p.name}" class="w-full h-44 object-cover" />
+              <div class="p-2 flex items-center justify-between text-xs text-slate-600">
+                <span class="truncate">${p.name}</span>
+                <button onclick="deletePhoto(${p.id})" class="admin-only text-[#dc2626] font-bold hover:underline ml-2">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      };
+    }
 
     function deletePhoto(id) {
+      if (!requireAdmin()) return;
       const tx = db.transaction('photos', 'readwrite');
       tx.objectStore('photos').delete(id);
       tx.oncomplete = renderGallery;
     }
 
-   
+    function exportDBJSON() {
+      const data = { session: '2026-2027', coreTeam, volunteers, activities };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.download = 'KDKCE_NSS_2026_FINAL_DB.json';
+      a.click();
+    }
+
+    function importDBJSON(e) {
+      if (!requireAdmin()) { e.target.value = ''; return; }
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.coreTeam)) {
+            coreTeam = parsed.coreTeam;
+            persistTeam();
+          }
+          if (Array.isArray(parsed.volunteers)) volunteers = parsed.volunteers;
+          if (Array.isArray(parsed.activities)) {
+            activities = parsed.activities.map(a => ({
+              ...a,
+              photos: normalizeActivityPhotos(a),
+              photo: normalizeActivityPhotos(a)[0] || ''
+            }));
+          }
+          if (db) {
+            const tx = db.transaction(['volunteers', 'activities'], 'readwrite');
+            tx.objectStore('volunteers').clear();
+            tx.objectStore('activities').clear();
+            volunteers.forEach(v => tx.objectStore('volunteers').put(v));
+            activities.forEach(a => tx.objectStore('activities').put(a));
+          }
+          renderAll();
+          alert('Database imported successfully!');
+        } catch { alert('Invalid JSON file.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDatabase() {
+      if (!requireAdmin()) return;
+      if (!confirm('Reset database to default 242 volunteers, core team, and 17 activities?')) return;
+      coreTeam = [...CORE_TEAM];
+      persistTeam();
+      volunteers = [...DEFAULT_VOLUNTEERS];
+      activities = [...DEFAULT_ACTIVITIES];
+      if (db) {
+        const tx = db.transaction(['volunteers', 'activities'], 'readwrite');
+        tx.objectStore('volunteers').clear();
+        tx.objectStore('activities').clear();
+        volunteers.forEach(v => tx.objectStore('volunteers').put(v));
+        activities.forEach(a => tx.objectStore('activities').put(a));
+      }
+      renderAll();
+    }
+
+    function updateCounts() {
+      const volCount = volunteers.length;
+      const actCount = activities.length;
+      document.getElementById('hero-vol-count').textContent = volCount;
+      document.getElementById('hero-act-count').textContent = actCount;
+      document.getElementById('activities-heading').textContent = `Flagship Activities (${actCount})`;
+      document.getElementById('roster-total-badge').textContent = `${volCount} Volunteers`;
+      document.getElementById('toggle-show-all').textContent = showAll ? `Paginate (${perPage}/page)` : `Show All (${volCount})`;
+    }
+
     function renderAll() {
-      document.getElementById('hero-vol-count').textContent = volunteers.length;
-      document.getElementById('hero-act-count').textContent = activities.length;
-      document.getElementById('roster-total-badge').textContent = `${volunteers.length} Volunteers`;
+      updateCounts();
       renderTeam();
       renderActivities();
       renderDeptControls();
@@ -840,7 +1513,7 @@
     document.getElementById('vol-year-select').addEventListener('change', () => { currentPage = 1; renderVolunteers(); });
     document.getElementById('toggle-show-all').addEventListener('click', (e) => {
       showAll = !showAll;
-      e.target.textContent = showAll ? 'Paginate (25/page)' : `Show All (${volunteers.length})`;
+      e.target.textContent = showAll ? `Paginate (${perPage}/page)` : `Show All (${volunteers.length})`;
       renderVolunteers();
     });
     document.getElementById('prev-page').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderVolunteers(); } });
